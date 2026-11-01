@@ -82,7 +82,7 @@ assert 'https://wa.me/51991814543' in source
 assert 'orbit-toggle' not in source and 'brand-dot' not in source
 assert '<h1 id="hero-title">Helton Lirion</h1>' in source
 assert 'Data Engineering <span>·</span> Artificial Intelligence <span>·</span> Business' in source
-assert 'Transformando datos e inteligencia artificial en soluciones que generan valor.' in source
+assert 'Ayudo a transformar información dispersa en soluciones útiles: conecto información, simplifico tareas y diseño soluciones con inteligencia artificial, partiendo de lo que tu negocio necesita resolver.' in source
 assert 'Solución de referencia' not in source
 assert 'Data Architecture Optimization' in source
 assert 'AI Agents &amp; Intelligent Automation' in source

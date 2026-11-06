@@ -84,8 +84,8 @@ assert '<h1 id="hero-title">Helton Lirion</h1>' in source
 assert 'Data Engineering <span>·</span> Artificial Intelligence <span>·</span> Business' in source
 assert 'Ayudo a transformar información dispersa en soluciones útiles: conecto información, simplifico tareas y diseño soluciones con inteligencia artificial, partiendo de lo que tu negocio necesita resolver.' in source
 assert 'Solución de referencia' not in source
-assert 'Data Architecture Optimization' in source
-assert 'AI Agents &amp; Intelligent Automation' in source
+assert 'solutions/data-architecture.html' in source
+assert 'solutions/ai-agents.html' in source
 assert all(name in pages[ROOT / 'index.html'].ids for name in ('home', 'about', 'expertise', 'projects', 'contact'))
 assert not any(word in source.lower() for word in ('founder', 'asisai', 'florec', 'localhost', '127.0.0.1'))
 config = (ROOT / '_config.yml').read_text()

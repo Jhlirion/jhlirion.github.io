@@ -60,7 +60,7 @@ def local_ref(origin, ref):
 
 
 pages = {}
-for name in ['index.html', '404.html', *[str(p.relative_to(ROOT)) for p in sorted((ROOT / 'solutions').glob('*.html'))]]:
+for name in ['index.html', '404.html', 'consulting/index.html', 'resources/index.html', *[str(p.relative_to(ROOT)) for p in sorted((ROOT / 'solutions').glob('*.html'))]]:
     path = ROOT / name
     page = Page()
     page.feed(path.read_text())
@@ -81,8 +81,8 @@ source = (ROOT / 'index.html').read_text()
 assert 'https://wa.me/51991814543' in source
 assert 'orbit-toggle' not in source and 'brand-dot' not in source
 assert '<h1 id="hero-title">Helton Lirion</h1>' in source
-assert 'Data Engineering <span>·</span> Artificial Intelligence <span>·</span> Business' in source
-assert 'Ayudo a transformar información dispersa en soluciones útiles: conecto información, simplifico tareas y diseño soluciones con inteligencia artificial, partiendo de lo que tu negocio necesita resolver.' in source
+assert 'Consultor en inteligencia artificial, ingeniería de datos y automatización' in source
+assert re.search(r'<a class="button button-primary" href="https://wa.me/51991814543[?]text=', source)
 assert 'Solución de referencia' not in source
 assert 'solutions/data-architecture.html' in source
 assert 'solutions/ai-agents.html' in source
@@ -94,7 +94,7 @@ for excluded in ('docs', 'scripts'):
     assert f'  - {excluded}' in config
 active = [p for p in (ROOT / 'assets').rglob('*') if p.is_file()]
 for path in [*pages, *active]:
-    if path.suffix in {'.html', '.js', '.css', '.svg'}:
+    if path.suffix in {'.html', '.js', '.mjs', '.css', '.svg'}:
         content = path.read_text()
         assert 'solución de referencia' not in content.lower(), f'Etiqueta editorial retirada: {path}'
         assert not any(word in content.lower() for word in ('founder', 'asisai', 'florec')), f'Referencia reservada: {path}'
@@ -103,3 +103,36 @@ assert all(p.stat().st_size < 100 * 1024 * 1024 for p in active)
 print('OK: HTML, anclas, recursos, mayúsculas, SVG/XML y exclusiones de publicación.')
 print('OK: contacto de WhatsApp y ausencia de proyectos reservados o credenciales detectables.')
 print(f'Recursos activos: {sum(p.stat().st_size for p in active) / 1024:.0f} KB; sin backend ni build de Node.')
+
+# Contrasta el HTML publicado con el sitemap, independientemente del generador.
+import json
+base = re.search(r'^url: "([^"]+)"', config, re.M)[1].rstrip('/') + '/'
+assert 'Sitemap: ' + base + 'sitemap.xml' in (ROOT / 'robots.txt').read_text()
+urls = [e.text for e in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
+public = {base + f.relative_to(ROOT).as_posix().removesuffix('index.html'): f
+          for f in pages if f != ROOT / '404.html' and f.parent != ROOT / 'consulting'}
+assert sorted(public) == sorted(urls)
+linkedin = 'https://www.linkedin.com/in/jhlirion/'
+assert f'href="https://www.linkedin.com/in/jhlirion/">LinkedIn' in source
+titles, descriptions = set(), set()
+for url, file in public.items():
+    html = file.read_text()
+    assert html.count('rel="canonical"') == 1 and f'rel="canonical" href="{url}"' in html
+    assert 'noindex' not in html
+    meta = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]+)"', html))
+    title = re.search('<title>(.*?)</title>', html)[1]
+    assert meta['og:url'] == url and meta['og:title'] == title
+    assert meta['og:description'] == meta['description']
+    assert title not in titles and meta['description'] not in descriptions
+    titles.add(title)
+    descriptions.add(meta['description'])
+    assert meta['twitter:image'] == meta['og:image'] and meta['og:image'].startswith(base)
+    assert (ROOT / meta['og:image'].removeprefix(base)).is_file()
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])['@graph']
+    assert any(o['@type'] == 'WebPage' and o['url'] == url for o in graph)
+    assert any(o['@type'] == 'Person' and o['name'] == 'Helton Lirion'
+               and linkedin in o['sameAs'] for o in graph)
+    for item in graph:
+        if item['@type'] == 'Service':
+            assert urlsplit(item['url']).fragment in pages[file].ids
+print(f'OK: SEO de {len(urls)} páginas, mapa del sitio, URL canónicas, JSON-LD y vistas sociales.')

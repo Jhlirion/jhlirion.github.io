@@ -1,0 +1,52 @@
+/* Herramientas opcionales, con la misma identidad de la web personal. */
+.resources { --accent:#d2d2d8; --surface-raised:#191c23; --control:#758194; --font-editorial:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; --font-mono:ui-monospace,Consolas,monospace; }
+.resources [hidden] { display:none !important; }
+.tool-heading { max-width:750px; margin-bottom:28px; }
+.tool-heading .mono { display:block; font-size:11px; letter-spacing:.06em; margin-bottom:16px; color:var(--silver); }
+.tool-heading h3 { font-size:clamp(24px,3vw,36px); }
+.tool-heading p { font-size:16px; color:var(--secondary); }
+.resources .text-link { display:inline-flex; align-items:center; min-height:44px; border:0; border-bottom:1px solid #758194; background:transparent; color:var(--text); font-size:13px; cursor:pointer; }
+.resources .button { cursor:pointer; }
+.resources button:disabled { opacity:.55; cursor:not-allowed; }
+.resources details { border-block:1px solid var(--line); margin-block:24px; }
+.resources summary { min-height:44px; padding-block:12px; cursor:pointer; font-size:14px; }
+.resources details p { color:var(--secondary); font-size:14px; }
+#assessment { background:var(--surface); padding:clamp(24px,4vw,56px); border:1px solid var(--control); margin-bottom:24px; }
+.question-progress { display:flex; align-items:center; gap:32px; margin-bottom:30px; flex-wrap:wrap; }
+.question-progress .mono { color:var(--accent); }
+.question-progress progress { height:4px; width:200px; border:0; accent-color:var(--accent); }
+.resources fieldset { border:0; padding:0; margin:0; }
+.resources legend { font-size:clamp(22px,2.6vw,34px); line-height:1.3; margin-bottom:28px; font-weight:500; max-width:800px; }
+.answer-option { display:flex; align-items:center; gap:16px; padding:18px; border:1px solid var(--control); margin-top:12px; cursor:pointer; min-height:56px; font-size:15px; }
+.answer-option:has(input:checked) { border-color:var(--accent); background:var(--surface-raised); }
+.answer-option:hover { background:var(--surface-raised); }
+.answer-option input { width:20px; height:20px; accent-color:var(--accent); flex-shrink:0; }
+.assessment-actions { display:flex; gap:16px; align-items:center; margin-top:28px; flex-wrap:wrap; }
+#assessment-result h4 { font-size:40px; margin:0 0 20px; color:var(--accent); font-weight:500; }
+#assessment-result h5 { font-size:16px; margin:24px 0 0; }
+#assessment-result p { color:var(--secondary); }
+.calculator { margin-top:96px; padding-top:64px; border-top:1px solid var(--line); }
+.calculator-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:64px; }
+.calculator-inputs { grid-column:span 6; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-content:start; }
+.calculator-inputs label { display:flex; flex-direction:column; gap:12px; font-size:13px; justify-content:space-between; }
+.calculator-inputs input { width:100%; min-width:0; box-sizing:border-box; min-height:56px; border:1px solid var(--control); border-radius:0; background:var(--surface); color:var(--text); padding:14px; font:22px var(--font-mono); }
+.calculator-inputs input[aria-invalid=true] { border-color:#ffa99f; }
+#calculator-error { grid-column:1/-1; color:#ffa99f; font-size:13px; margin:0; }
+.impact-results { grid-column:span 6; padding-left:48px; border-left:1px solid var(--line); }
+.impact-results>div:not(.capacity-bar) { display:flex; flex-direction:column; margin-bottom:24px; }
+.impact-results output { font:clamp(30px,3.4vw,48px) var(--font-editorial); color:var(--accent); letter-spacing:-.035em; overflow-wrap:anywhere; }
+.impact-results span { color:var(--secondary); font-size:12px; }
+.capacity-bar { height:4px; background:var(--surface-raised); }
+.capacity-bar span { height:100%; display:block; background:var(--accent); transition:width .35s ease-out; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+@media(max-width:700px) {
+ .calculator-grid,.calculator-inputs { grid-template-columns:1fr; gap:24px; }
+ .calculator-inputs,.impact-results { grid-column:1; }
+ .impact-results { border-left:0; border-top:1px solid var(--line); padding:24px 0 0; }
+ #assessment { padding:24px 18px; }
+ .question-progress { gap:16px; }
+ .answer-option { padding:14px 12px; }
+ .calculator { margin-top:56px; padding-top:36px; }
+ .assessment-actions { gap:12px; }
+}

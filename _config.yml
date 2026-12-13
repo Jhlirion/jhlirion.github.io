@@ -7,3 +7,4 @@ exclude:
   - scripts
   - README.md
   - _site
+  - CONSULTING_IMPLEMENTATION.md

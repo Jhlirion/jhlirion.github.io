@@ -1,17 +1,96 @@
 <!doctype html>
 <html lang="es"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tus ventas claras para decidir mejor | Helton Lirion</title><meta name="description" content="Reúne tus ventas, prepara reportes y conoce mejor a tus clientes sin depender de archivos dispersos.">
-  <meta name="theme-color" content="#0b0b0c"><link rel="canonical" href="https://jhlirion.github.io/solutions/data-architecture.html">
-  <meta property="og:title" content="Tus ventas claras para decidir mejor | Helton Lirion"><meta property="og:description" content="Reúne tus ventas, prepara reportes y conoce mejor a tus clientes sin depender de archivos dispersos."><meta property="og:type" content="website"><meta property="og:url" content="https://jhlirion.github.io/solutions/data-architecture.html">
-  <meta name="twitter:card" content="summary"><link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=1960a8cdce"><script src="../assets/site.js?v=47f910807e" defer></script>
+  <title>Arquitectura de datos para analizar ventas | Helton Lirion</title>
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://jhlirion.github.io/solutions/data-architecture.html">
+  <meta name="description" content="Proyecto de ingeniería de datos con arquitectura Medallion para consolidar ventas, validar información y analizar compras recurrentes. Consulta el código.">
+  <meta name="author" content="Helton Lirion">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:title" content="Arquitectura de datos para analizar ventas | Helton Lirion">
+  <meta property="og:description" content="Proyecto de ingeniería de datos con arquitectura Medallion para consolidar ventas, validar información y analizar compras recurrentes. Consulta el código.">
+  <meta property="og:url" content="https://jhlirion.github.io/solutions/data-architecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Helton Lirion">
+  <meta property="og:image" content="https://jhlirion.github.io/assets/profile/helton-lirion-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Helton Lirion, consultor en inteligencia artificial, datos y automatización">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arquitectura de datos para analizar ventas | Helton Lirion">
+  <meta name="twitter:description" content="Proyecto de ingeniería de datos con arquitectura Medallion para consolidar ventas, validar información y analizar compras recurrentes. Consulta el código.">
+  <meta name="twitter:image" content="https://jhlirion.github.io/assets/profile/helton-lirion-social.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://jhlirion.github.io/solutions/data-architecture.html#webpage",
+      "url": "https://jhlirion.github.io/solutions/data-architecture.html",
+      "name": "Arquitectura de datos para analizar ventas | Helton Lirion",
+      "description": "Proyecto de ingeniería de datos con arquitectura Medallion para consolidar ventas, validar información y analizar compras recurrentes. Consulta el código.",
+      "inLanguage": "es",
+      "author": {
+        "@id": "https://jhlirion.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://jhlirion.github.io/#website"
+      },
+      "mainEntity": {
+        "@type": "CreativeWork",
+        "name": "Arquitectura de datos para analizar ventas",
+        "description": "Proyecto de ingeniería de datos con arquitectura Medallion para consolidar ventas, validar información y analizar compras recurrentes. Consulta el código.",
+        "creator": {
+          "@id": "https://jhlirion.github.io/#person"
+        },
+        "url": "https://jhlirion.github.io/solutions/data-architecture.html"
+      }
+    },
+    {
+      "@id": "https://jhlirion.github.io/#website",
+      "@type": "WebSite",
+      "url": "https://jhlirion.github.io/",
+      "name": "Helton Lirion",
+      "alternateName": "jhlirion",
+      "publisher": {
+        "@id": "https://jhlirion.github.io/#person"
+      }
+    },
+    {
+      "@id": "https://jhlirion.github.io/#person",
+      "@type": "Person",
+      "name": "Helton Lirion",
+      "alternateName": "jhlirion",
+      "url": "https://jhlirion.github.io/",
+      "image": "https://jhlirion.github.io/assets/profile/helton-lirion.jpg",
+      "jobTitle": "Consultor en inteligencia artificial, ingeniería de datos y automatización",
+      "sameAs": [
+        "https://www.linkedin.com/in/jhlirion/",
+        "https://github.com/Jhlirion",
+        "https://www.instagram.com/jhlirion/"
+      ]
+    }
+  ]
+}
+</script>
+  <link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=profile-2"><script src="../assets/site.js?v=personal-services-1" defer></script>
+<link rel="preload" href="../assets/fonts/Pacifico-Regular.ttf" as="font" type="font/ttf" crossorigin>
 </head><body>
   <a class="skip-link" href="#content">Saltar al contenido</a>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html#home" aria-label="jhlirion, inicio">jhlirion</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menú</span><span class="menu-icon" aria-hidden="true"></span></button><nav class="site-nav" id="main-nav" aria-label="Navegación principal"><a href="../index.html#home">Home</a><a href="../index.html#about">About</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav></div></header>
-  <main id="content" tabindex="-1"><section class="container solution-hero"><a class="back-link" href="../index.html#projects">← Volver a soluciones</a><p class="eyebrow">Data Engineering &amp; Cloud</p><h1>Tus ventas claras.<br>Mejores decisiones para tu negocio.</h1><p class="hero-description">Reúne tus ventas, prepara reportes y conoce mejor a tus clientes sin depender de archivos dispersos.</p><div class="hero-actions"><a class="button button-secondary" href="https://github.com/Jhlirion/architecture-medallion">Ver proyecto en GitHub <span aria-hidden="true">↗</span></a></div></section>
-  <section class="container section solution-section" aria-labelledby="problem-title"><h2 id="problem-title">Las ventas avanzan.<br>El reporte sigue pendiente.</h2><p>Llega el momento de revisar las ventas y cada área tiene un archivo distinto. Tu equipo pasa horas reuniendo cifras antes de poder responder algo sencillo: ¿cuánto vendimos y qué clientes están comprando más?</p></section>
-  <section class="container section solution-section" aria-labelledby="solution-title"><h2 id="solution-title">De archivos separados a una visión compartida.</h2><p>El proyecto reúne los datos de ventas, aplica controles de calidad y los organiza para consultar indicadores y analizar hábitos de compra. La idea es que preparar la información deje de ocupar el tiempo que necesitas para entenderla y actuar.</p></section>
-  <section class="expertise-section section"><div class="container"><div class="section-heading"><p class="eyebrow">DEL DESORDEN A LA CLARIDAD</p><h2>Así funciona.</h2></div><figure class="architecture-figure"><img src="../assets/diagrams/data-architecture.svg?v=0289a03719" width="960" height="440" alt="Arquitectura Medallion: fuentes, Bronze, Silver y Gold; consumo analítico desde Gold y Data Science desde Silver y Gold."></figure><ol class="architecture-steps"><li><h3>Reúne tus ventas</h3><p>Conecta la información de ventas y programa su carga para reducir la consolidación manual.</p></li><li><h3>Conserva el origen · Bronze</h3><p>Guarda los registros originales para revisar de dónde viene cada dato.</p></li><li><h3>Revisa la calidad · Silver</h3><p>Unifica formatos, detecta duplicados y filtra registros que no cumplen las reglas definidas.</p></li><li><h3>Prepara indicadores · Gold</h3><p>Organiza ventas por día, número de operaciones e importe promedio para facilitar la consulta.</p></li><li><h3>Consulta el negocio</h3><p>Lleva los indicadores a reportes y tableros para revisar ventas, evolución y clientes con mayor participación.</p></li><li><h3>Conoce a tus clientes</h3><p>Agrupa clientes según cuándo compraron, con qué frecuencia y cuánto gastaron para orientar acciones comerciales.</p></li></ol></div></section>
-  <section class="container section solution-section" aria-labelledby="benefits-title"><h2 id="benefits-title">Menos tiempo consolidando.<br>Más claridad para actuar.</h2><dl class="technology-list"><div><dt>Reportes</dt><dd>Reducir la preparación manual de cifras con cargas programadas e indicadores definidos.</dd></div><div><dt>Información consistente</dt><dd>Trabajar con una base común y reglas de calidad, en lugar de comparar versiones distintas de cada archivo.</dd></div><div><dt>Acciones comerciales</dt><dd>Identificar patrones de compra y grupos de clientes para preparar acciones de seguimiento y fidelización.</dd></div></dl></section><section class="contact-section section"><div class="container contact-inner"><div><p class="eyebrow">CONVERSEMOS</p><h2>¿Tus reportes llegan cuando ya necesitas decidir?</h2><p class="contact-description">Conversemos sobre tus ventas, tus fuentes de información y las preguntas que necesitas responder.</p></div><a class="button button-primary" href="../index.html#contact">Contactar <span aria-hidden="true">↗</span></a></div></section></main>
-  <footer class="site-footer container"><span>© <span id="year">2026</span> Helton Lirion</span><a href="../index.html#projects">Volver a soluciones ↑</a></footer>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../#home" aria-label="jhlirion, inicio">jhlirion</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menú</span><span class="menu-icon" aria-hidden="true"></span></button><nav class="site-nav" id="main-nav" aria-label="Navegación principal"><a href="../#home">Inicio</a><a href="../#about">Sobre mí</a><a href="../#services">Servicios</a><a href="../#projects">Proyectos</a><a href="../#contact">Contacto</a></nav></div></header>
+<main id="content" tabindex="-1">
+<section class="container solution-hero"><a class="back-link" href="../#projects">← Volver a proyectos</a><p class="project-status">Proyecto con código público</p><p class="eyebrow">Ingeniería de datos · Analítica</p><h1>Arquitectura de datos para analizar ventas</h1><p class="hero-description">Un flujo para reunir ventas, preparar indicadores y explorar patrones de compra sobre una base organizada.</p><div class="hero-actions"><a class="button button-secondary" href="https://github.com/Jhlirion/architecture-medallion">Ver código en GitHub <span aria-hidden="true">↗</span></a></div></section>
+<section class="container section solution-section" aria-labelledby="problem-title"><p class="eyebrow">01 / EL PROBLEMA</p><h2 id="problem-title">El punto de partida.</h2><p>Cuando los datos de ventas están repartidos, preparar un reporte exige consolidar archivos y resolver diferencias antes de analizar.</p></section>
+<section class="container section solution-section" aria-labelledby="work-title"><p class="eyebrow">02 / EL TRABAJO</p><h2 id="work-title">El enfoque del proyecto.</h2><p>El proyecto organiza la información en capas Bronze, Silver y Gold: conserva el origen, prepara los datos y estructura indicadores para su consulta. Incluye un enfoque de segmentación por comportamiento de compra.</p></section>
+<section class="expertise-section section" aria-labelledby="flow-title"><div class="container"><div class="section-heading"><p class="eyebrow">03 / FUNCIONAMIENTO</p><h2 id="flow-title">De la entrada al resultado.</h2></div>
+<figure class="architecture-figure"><img src="../assets/diagrams/data-architecture.svg" width="960" height="440" loading="lazy" alt="Esquema Medallion: fuentes de ventas, Bronze, Silver y Gold para análisis y consumo de indicadores."><figcaption>Esquema explicativo del proyecto.</figcaption></figure>
+<ol class="architecture-steps"><li><h3>Conservar el origen</h3><p>Reunir las fuentes de ventas en Bronze y mantener los registros originales.</p></li><li><h3>Preparar la información</h3><p>Unificar formatos y aplicar controles de calidad en Silver.</p></li><li><h3>Analizar</h3><p>Organizar indicadores en Gold y explorar el comportamiento de compra.</p></li></ol></div></section>
+<section class="container section solution-section" aria-labelledby="evidence-title"><p class="eyebrow">04 / EL PROYECTO EN DETALLE</p><h2 id="evidence-title">¿Qué clientes volvieron a comprar este mes?</h2><p class="example-label">Ejemplo ilustrativo</p><p>Imagina dos tiendas que registran ventas en archivos separados. Al unificar los identificadores de cliente y las fechas, se pueden distinguir las primeras compras de las recurrentes.</p><p>El equipo comercial puede decidir a quién dar seguimiento sin cruzar archivos a mano.</p><a class="back-link" href="https://github.com/Jhlirion/architecture-medallion">Abrir código y documentación <span aria-hidden="true">↗</span></a><div class="project-limits"><h3>Alcance del proyecto</h3><p>El proyecto se centra en la preparación de datos de ventas, la definición de indicadores y la segmentación de clientes. Su aplicación se adapta a las fuentes y reglas de cada negocio.</p></div>
+<details class="project-technical"><summary>Enfoque técnico</summary><p>Arquitectura Medallion, preparación de datos, indicadores de ventas y segmentación de clientes.</p></details>
+</section>
+<section class="container section"><h2>¿Tienes una necesidad parecida?</h2><p class="section-description">Podemos conversar sobre tu proceso y evaluar qué tendría sentido desarrollar.</p><a class="button button-primary" href="https://wa.me/51991814543?text=Hola%2C%20Helton.%20Me%20interesa%20conversar%20sobre%20la%20integraci%C3%B3n%20de%20datos%20de%20ventas.">Conversar por WhatsApp <span aria-hidden="true">↗</span></a></section>
+</main>
+<footer class="site-footer container"><span>© <span id="year">2026</span> Helton Lirion</span><a href="../#projects">Volver a proyectos ↑</a></footer>
 </body></html>

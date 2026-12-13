@@ -1,20 +1,96 @@
 <!doctype html>
 <html lang="es"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Asistente de Consulta Documental | Helton Lirion</title><meta name="description" content="Proyecto RAG para consultar contratos y documentos laborales en español, con fuentes por archivo y página.">
-  <meta name="theme-color" content="#0b0b0c"><link rel="canonical" href="https://jhlirion.github.io/solutions/lector-doc-rag.html">
-  <meta property="og:title" content="Asistente de Consulta Documental | Helton Lirion"><meta property="og:description" content="Proyecto RAG para consultar contratos y documentos laborales en español, con fuentes por archivo y página."><meta property="og:type" content="website"><meta property="og:url" content="https://jhlirion.github.io/solutions/lector-doc-rag.html">
-  <meta name="twitter:card" content="summary"><link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=1960a8cdce"><script src="../assets/site.js?v=47f910807e" defer></script>
+  <title>Asistente de IA para consultar PDF con fuentes | Helton Lirion</title>
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://jhlirion.github.io/solutions/lector-doc-rag.html">
+  <meta name="description" content="Explora cómo funciona un asistente RAG que responde preguntas en español sobre PDF y muestra referencias al archivo y la página. Incluye código público.">
+  <meta name="author" content="Helton Lirion">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:title" content="Asistente de IA para consultar PDF con fuentes | Helton Lirion">
+  <meta property="og:description" content="Explora cómo funciona un asistente RAG que responde preguntas en español sobre PDF y muestra referencias al archivo y la página. Incluye código público.">
+  <meta property="og:url" content="https://jhlirion.github.io/solutions/lector-doc-rag.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Helton Lirion">
+  <meta property="og:image" content="https://jhlirion.github.io/assets/profile/helton-lirion-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Helton Lirion, consultor en inteligencia artificial, datos y automatización">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asistente de IA para consultar PDF con fuentes | Helton Lirion">
+  <meta name="twitter:description" content="Explora cómo funciona un asistente RAG que responde preguntas en español sobre PDF y muestra referencias al archivo y la página. Incluye código público.">
+  <meta name="twitter:image" content="https://jhlirion.github.io/assets/profile/helton-lirion-social.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://jhlirion.github.io/solutions/lector-doc-rag.html#webpage",
+      "url": "https://jhlirion.github.io/solutions/lector-doc-rag.html",
+      "name": "Asistente de IA para consultar PDF con fuentes | Helton Lirion",
+      "description": "Explora cómo funciona un asistente RAG que responde preguntas en español sobre PDF y muestra referencias al archivo y la página. Incluye código público.",
+      "inLanguage": "es",
+      "author": {
+        "@id": "https://jhlirion.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://jhlirion.github.io/#website"
+      },
+      "mainEntity": {
+        "@type": "CreativeWork",
+        "name": "Asistente de consulta documental",
+        "description": "Explora cómo funciona un asistente RAG que responde preguntas en español sobre PDF y muestra referencias al archivo y la página. Incluye código público.",
+        "creator": {
+          "@id": "https://jhlirion.github.io/#person"
+        },
+        "url": "https://jhlirion.github.io/solutions/lector-doc-rag.html"
+      }
+    },
+    {
+      "@id": "https://jhlirion.github.io/#website",
+      "@type": "WebSite",
+      "url": "https://jhlirion.github.io/",
+      "name": "Helton Lirion",
+      "alternateName": "jhlirion",
+      "publisher": {
+        "@id": "https://jhlirion.github.io/#person"
+      }
+    },
+    {
+      "@id": "https://jhlirion.github.io/#person",
+      "@type": "Person",
+      "name": "Helton Lirion",
+      "alternateName": "jhlirion",
+      "url": "https://jhlirion.github.io/",
+      "image": "https://jhlirion.github.io/assets/profile/helton-lirion.jpg",
+      "jobTitle": "Consultor en inteligencia artificial, ingeniería de datos y automatización",
+      "sameAs": [
+        "https://www.linkedin.com/in/jhlirion/",
+        "https://github.com/Jhlirion",
+        "https://www.instagram.com/jhlirion/"
+      ]
+    }
+  ]
+}
+</script>
+  <link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=profile-2"><script src="../assets/site.js?v=personal-services-1" defer></script>
+<link rel="preload" href="../assets/fonts/Pacifico-Regular.ttf" as="font" type="font/ttf" crossorigin>
 </head><body>
   <a class="skip-link" href="#content">Saltar al contenido</a>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html#home" aria-label="jhlirion, inicio">jhlirion</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menú</span><span class="menu-icon" aria-hidden="true"></span></button><nav class="site-nav" id="main-nav" aria-label="Navegación principal"><a href="../index.html#home">Home</a><a href="../index.html#about">About</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav></div></header>
-  <main id="content" tabindex="-1">
-    <section class="container solution-hero"><a class="back-link" href="../index.html#projects">← Volver a soluciones</a><p class="eyebrow">INTELIGENCIA ARTIFICIAL · CONSULTA DOCUMENTAL</p><h1>La respuesta está en tus documentos.<br>Encuéntrala sin recorrerlos todos.</h1><p class="hero-description">Un asistente que te ayuda a consultar contratos y documentos laborales con preguntas simples y fuentes que puedes revisar.</p><div class="hero-actions"><a class="button button-secondary" href="https://github.com/Jhlirion/lector-doc-rag">Ver proyecto en GitHub <span aria-hidden="true">↗</span></a></div></section>
-    <section class="container section solution-section" aria-labelledby="problem-title"><h2 id="problem-title">Una pregunta sencilla.<br>Demasiados archivos.</h2><p>Alguien pregunta cuándo vence un contrato o qué dice una política interna. La respuesta existe, pero encontrarla significa abrir carpetas, revisar PDF y dejar otras tareas esperando.</p></section>
-    <section class="container section solution-section" aria-labelledby="solution-title"><h2 id="solution-title">Pregunta como hablarías con un compañero.</h2><p>Desarrollé un asistente que busca en los documentos cargados y prepara una respuesta en español. Junto a ella, muestra los archivos y páginas consultados para que puedas comprobar la información.</p></section>
-    <section class="expertise-section section"><div class="container"><div class="section-heading"><p class="eyebrow">ASÍ DE SIMPLE</p><h2>De buscar archivos a encontrar respuestas.</h2></div><figure class="architecture-figure"><img src="../assets/diagrams/lector-doc-rag.svg" width="960" height="440" alt="Carga documentos PDF, haz una pregunta y consulta la respuesta junto con sus archivos y páginas de referencia."></figure><ol class="architecture-steps"><li><h3>Carga tus documentos</h3><p>Reúne los contratos y guías que necesitas consultar en PDF con texto legible.</p></li><li><h3>Haz tu pregunta</h3><p>Por ejemplo: «¿Qué indica el contrato sobre su fecha de vencimiento?».</p></li><li><h3>Revisa la respuesta</h3><p>Consulta la explicación y vuelve al archivo y la página para verificarla.</p></li></ol></div></section>
-    <section class="container section solution-section" aria-labelledby="value-title"><h2 id="value-title">Menos búsqueda.<br>Más tiempo para tu equipo.</h2><p>Una forma más directa de consultar información laboral, con documentos a mano para revisar cada respuesta. El proyecto está diseñado para ejecutarse con modelos y almacenamiento locales.</p><p>El asistente apoya la consulta; las respuestas necesitan revisión, especialmente cuando se utilizan para tomar decisiones laborales.</p></section>
-    <section class="contact-section section"><div class="container contact-inner"><div><p class="eyebrow">CONVERSEMOS</p><h2>¿Qué pregunta hace tu equipo una y otra vez?</h2><p class="contact-description">Podemos empezar por los documentos donde está la respuesta.</p></div><a class="button button-primary" href="../index.html#contact">Contactar <span aria-hidden="true">↗</span></a></div></section>
-  </main>
-  <footer class="site-footer container"><span>© <span id="year">2026</span> Helton Lirion</span><a href="../index.html#projects">Volver a soluciones ↑</a></footer>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../#home" aria-label="jhlirion, inicio">jhlirion</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menú</span><span class="menu-icon" aria-hidden="true"></span></button><nav class="site-nav" id="main-nav" aria-label="Navegación principal"><a href="../#home">Inicio</a><a href="../#about">Sobre mí</a><a href="../#services">Servicios</a><a href="../#projects">Proyectos</a><a href="../#contact">Contacto</a></nav></div></header>
+<main id="content" tabindex="-1">
+<section class="container solution-hero"><a class="back-link" href="../#projects">← Volver a proyectos</a><p class="project-status">Proyecto desarrollado</p><p class="eyebrow">Inteligencia artificial · RAG</p><h1>Asistente de consulta documental</h1><p class="hero-description">Preguntas en español sobre documentos PDF, con referencias al archivo y la página para revisar la respuesta.</p><div class="hero-actions"><a class="button button-secondary" href="https://github.com/Jhlirion/lector-doc-rag">Ver código en GitHub <span aria-hidden="true">↗</span></a></div></section>
+<section class="container section solution-section" aria-labelledby="problem-title"><p class="eyebrow">01 / EL PROBLEMA</p><h2 id="problem-title">El punto de partida.</h2><p>Encontrar una cláusula o una fecha entre varios documentos exige abrir archivos y buscar el pasaje correcto.</p></section>
+<section class="container section solution-section" aria-labelledby="work-title"><p class="eyebrow">02 / EL TRABAJO</p><h2 id="work-title">Lo que desarrollé.</h2><p>Desarrollé un asistente con carga de PDF, búsqueda de contenido y una conversación en español. La respuesta se acompaña de referencias a los fragmentos recuperados para facilitar su revisión.</p></section>
+<section class="expertise-section section" aria-labelledby="flow-title"><div class="container"><div class="section-heading"><p class="eyebrow">03 / FUNCIONAMIENTO</p><h2 id="flow-title">De la entrada al resultado.</h2></div>
+<figure class="architecture-figure"><img src="../assets/diagrams/lector-doc-rag.svg" width="960" height="440" loading="lazy" alt="Esquema del asistente: documentos PDF, búsqueda y respuesta con archivo y página."><figcaption>Esquema explicativo del proyecto.</figcaption></figure>
+<ol class="architecture-steps"><li><h3>Preparar</h3><p>Extraer texto de los PDF y organizar fragmentos con archivo y página.</p></li><li><h3>Consultar</h3><p>Recuperar contenido relacionado con la pregunta y preparar una respuesta.</p></li><li><h3>Verificar</h3><p>Revisar los documentos de referencia antes de utilizar la respuesta.</p></li></ol></div></section>
+<section class="container section solution-section" aria-labelledby="evidence-title"><p class="eyebrow">04 / EL PROYECTO EN DETALLE</p><h2 id="evidence-title">¿Cuándo vence el contrato de mantenimiento?</h2><p class="example-label">Ejemplo ilustrativo</p><p>En este ejemplo ficticio, el asistente señala el 30 de junio y remite a la página 4 del contrato. El usuario abre esa página y confirma la fecha antes de registrarla.</p><p>El equipo puede ir directamente al pasaje que debe comprobar.</p><a class="back-link" href="https://github.com/Jhlirion/lector-doc-rag">Abrir código y documentación <span aria-hidden="true">↗</span></a><div class="project-limits"><h3>Alcance del proyecto</h3><p>La demostración utiliza contratos ficticios y PDF con texto legible. Las respuestas sirven como apoyo a la consulta y deben contrastarse con los documentos originales.</p></div>
+<details class="project-technical"><summary>Tecnologías y componentes</summary><p>Python, Streamlit, Ollama, ChromaDB y extracción de PDF con PyMuPDF.</p></details>
+</section>
+<section class="container section"><h2>¿Tienes una necesidad parecida?</h2><p class="section-description">Podemos conversar sobre tu proceso y evaluar qué tendría sentido desarrollar.</p><a class="button button-primary" href="https://wa.me/51991814543?text=Hola%2C%20Helton.%20Me%20interesa%20conversar%20sobre%20la%20consulta%20de%20documentos%20con%20IA.">Conversar por WhatsApp <span aria-hidden="true">↗</span></a></section>
+</main>
+<footer class="site-footer container"><span>© <span id="year">2026</span> Helton Lirion</span><a href="../#projects">Volver a proyectos ↑</a></footer>
 </body></html>

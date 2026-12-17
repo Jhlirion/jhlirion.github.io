@@ -278,19 +278,3 @@ h3 { margin: 0; color: var(--text); font-size: 20px; font-weight: 500; line-heig
   .resource-links a { grid-template-columns:1fr auto; gap:8px 16px; }
   .resource-links a span:last-child { grid-area:1/2; }
 }
-
-/* Preferencias en el flujo de la página para no cubrir enlaces ni formularios. */
-#analytics-panel { background:var(--surface); border-bottom:1px solid var(--line); }
-#analytics-panel .container { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:16px; }
-#analytics-panel p { font-size:14px; color:var(--silver); margin:0; max-width:760px; }
-#analytics-panel a, #analytics-settings { text-decoration:underline; text-underline-offset:3px; }
-#analytics-panel .container>div { display:flex; gap:12px; }
-#analytics-panel button, #analytics-settings { min-height:44px; background:transparent; color:inherit; cursor:pointer; }
-#analytics-panel button { flex:1; padding:8px 16px; border:1px solid #73737c; border-radius:3px; font-size:14px; }
-#analytics-settings { border:0; padding:0; }
-#analytics-panel button:hover, #analytics-settings:hover { color:white; background:#252529; }
-.site-footer { flex-wrap:wrap; }
-@media(max-width:900px) {
-  #analytics-panel .container { flex-direction:column; align-items:stretch; gap:10px; }
-  #analytics-panel p { font-size:13px; }
-}

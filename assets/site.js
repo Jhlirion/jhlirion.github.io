@@ -65,3 +65,19 @@ window.addEventListener('scroll', () => {
 }, { passive:true });
 window.addEventListener('resize', updatePageNavigation);
 updatePageNavigation();
+
+// Retira solo las preferencias y cookies de la antigua integración de GA4.
+if (location.origin === 'https://jhlirion.github.io') {
+  try {
+    localStorage.removeItem('jhlirion:analytics:v1');
+    for (const item of document.cookie.split(';')) {
+      const name = item.trim().split('=')[0];
+      if (name !== '_ga' && name !== '_ga_Z0L9GHXPJ2') continue;
+      const expired = name + '=; Max-Age=0; Path=/; Secure';
+      document.cookie = expired;
+      document.cookie = expired + '; Domain=' + location.hostname;
+    }
+  } catch {
+    // El navegador puede bloquear el acceso al almacenamiento del sitio.
+  }
+}
